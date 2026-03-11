@@ -91,3 +91,33 @@ function calculate() {
   operator = "";
   updateDisplay();
 }
+
+// Keyboard support
+document.addEventListener("keydown", function (e) {
+  if (!isNaN(e.key) || e.key === ".") {
+    appendNumber(e.key);
+  }
+
+  if (["+", "-", "*", "/"].includes(e.key)) {
+    const map = {
+      "+": "+",
+      "-": "−",
+      "*": "×",
+      "/": "÷",
+    };
+
+    chooseOperator(map[e.key]);
+  }
+
+  if (e.key === "Enter") {
+    calculate();
+  }
+
+  if (e.key === "Backspace") {
+    backspace();
+  }
+
+  if (e.key === "Escape") {
+    clearAll();
+  }
+});
