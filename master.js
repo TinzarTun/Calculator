@@ -14,9 +14,9 @@ buttons.forEach((btn) => {
     if (btn.classList.contains("number")) {
       appendNumber(value);
     } else if (btn.classList.contains("operator")) {
-      // here
+      chooseOperator(value);
     } else if (action === "equals") {
-      // here
+      calculate();
     } else if (action === "clear") {
       clearAll();
     } else if (action === "back") {
@@ -48,5 +48,46 @@ function clearAll() {
 function backspace() {
   currentInput = currentInput.slice(0, -1);
 
+  updateDisplay();
+}
+
+function chooseOperator(op) {
+  if (currentInput === "") return;
+
+  if (firstValue === null) {
+    firstValue = parseFloat(currentInput);
+  } else {
+    calculate();
+  }
+
+  operator = op;
+  currentInput = "";
+}
+
+function calculate() {
+  if (operator === "" || currentInput === "") return;
+
+  let secondValue = parseFloat(currentInput);
+
+  switch (operator) {
+    case "+":
+      firstValue = firstValue + secondValue;
+      break;
+
+    case "−":
+      firstValue = firstValue - secondValue;
+      break;
+
+    case "×":
+      firstValue = firstValue * secondValue;
+      break;
+
+    case "÷":
+      firstValue = firstValue / secondValue;
+      break;
+  }
+
+  currentInput = firstValue.toString();
+  operator = "";
   updateDisplay();
 }
