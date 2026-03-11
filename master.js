@@ -18,7 +18,7 @@ buttons.forEach((btn) => {
     } else if (action === "equals") {
       // here
     } else if (action === "clear") {
-      // here
+      clearAll();
     } else if (action === "back") {
       // here
     }
@@ -35,4 +35,12 @@ function appendNumber(num) {
   currentInput += num;
 
   updateDisplay();
+}
+
+function clearAll() {
+  currentInput = "";
+  operator = "";
+  firstValue = null;
+
+  display.textContent = "0";
 }
