@@ -20,7 +20,7 @@ buttons.forEach((btn) => {
     } else if (action === "clear") {
       clearAll();
     } else if (action === "back") {
-      // here
+      backspace();
     }
   });
 });
@@ -43,4 +43,10 @@ function clearAll() {
   firstValue = null;
 
   display.textContent = "0";
+}
+
+function backspace() {
+  currentInput = currentInput.slice(0, -1);
+
+  updateDisplay();
 }
